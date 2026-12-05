@@ -46,7 +46,10 @@ func AfterTime(s rules.Strategy) rules.Rule {
 			case "周":
 				c.Duration = time.Hour * 24 * 7 * time.Duration(duration)
 			case "月":
-				_, _ = c.Time(time.Now().AddDate(0, duration, 0))
+				if c.Month == nil || s == rules.Override {
+					month := int(ref.Month()) + duration
+					c.Month = &month
+				}
 			}
 
 			return true, nil
