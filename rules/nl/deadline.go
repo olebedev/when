@@ -21,7 +21,7 @@ func Deadline(s rules.Strategy) rules.Rule {
 				"(seconden?|minuut|minuten|uur|uren|dag|dagen|week|weken|maand|maanden|jaar|jaren)\\s*" +
 				"(?:\\W|$)"),
 		Applier: func(m *rules.Match, c *rules.Context, o *rules.Options, ref time.Time) (bool, error) {
-			numStr := strings.TrimSpace(m.Captures[1])
+			numStr := strings.ToLower(strings.TrimSpace(m.Captures[1]))
 
 			var num int
 			var err error
@@ -41,7 +41,7 @@ func Deadline(s rules.Strategy) rules.Rule {
 				}
 			}
 
-			exponent := strings.TrimSpace(m.Captures[3])
+			exponent := strings.ToLower(strings.TrimSpace(m.Captures[3]))
 
 			if !strings.Contains(numStr, "half") && !strings.Contains(numStr, "halve") {
 				switch {

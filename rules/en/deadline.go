@@ -22,7 +22,7 @@ func Deadline(s rules.Strategy) rules.Rule {
 				"(?:\\W|$)"),
 		Applier: func(m *rules.Match, c *rules.Context, o *rules.Options, ref time.Time) (bool, error) {
 
-			numStr := strings.TrimSpace(m.Captures[1])
+			numStr := strings.ToLower(strings.TrimSpace(m.Captures[1]))
 
 			var num int
 			var err error
@@ -42,7 +42,7 @@ func Deadline(s rules.Strategy) rules.Rule {
 				}
 			}
 
-			exponent := strings.TrimSpace(m.Captures[2])
+			exponent := strings.ToLower(strings.TrimSpace(m.Captures[2]))
 
 			if !strings.Contains(numStr, "half") {
 				switch {

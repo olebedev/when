@@ -24,6 +24,7 @@ func TestPastTime(t *testing.T) {
 		{"een paar maanden geleden", 0, "een paar maanden geleden", -(92 * 24 * time.Hour)},
 		{"een jaar geleden", 0, "een jaar geleden", -(365 * 24 * time.Hour)},
 		{"een week geleden", 0, "een week geleden", -(7 * 24 * time.Hour)},
+		{"Twee weken geleden", 0, "Twee weken geleden", -(14 * 24 * time.Hour)},
 	}
 
 	w := when.New(nil)

@@ -25,6 +25,9 @@ func TestPastTime(t *testing.T) {
 		{"a few months ago", 0, "a few months ago", -(92 * 24 * time.Hour)},
 		{"one year ago", 0, "one year ago", -(365 * 24 * time.Hour)},
 		{"a week ago", 0, "a week ago", -(7 * 24 * time.Hour)},
+		{"Five minutes ago I went to the zoo", 0, "Five minutes ago", -(time.Minute * 5)},
+		{"Half an hour ago", 0, "Half an hour ago", -(time.Hour / 2)},
+		{"5 MINUTES AGO", 0, "5 MINUTES AGO", -(time.Minute * 5)},
 	}
 
 	w := when.New(nil)

@@ -19,6 +19,7 @@ func TestPastTime(t *testing.T) {
 		{"nós fizemos algo cinco dias atrás.", 18, "cinco dias atrás", -(5 * 24 * time.Hour)},
 		{"fizemos algo 5 dias atrás.", 13, "5 dias atrás", -(5 * 24 * time.Hour)},
 		{"5 segundos atrás, um carro foi movido", 0, "5 segundos atrás", -(5 * time.Second)},
+		{"Cinco dias atrás", 0, "Cinco dias atrás", -(5 * 24 * time.Hour)},
 		{"duas semanas atrás", 0, "duas semanas atrás", -(14 * 24 * time.Hour)},
 		{"um mês atrás", 0, "um mês atrás", -(31 * 24 * time.Hour)},
 		{"uns meses atrás", 0, "uns meses atrás", -(92 * 24 * time.Hour)},

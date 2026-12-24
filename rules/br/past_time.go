@@ -31,8 +31,8 @@ func PastTime(s rules.Strategy) rules.Rule {
 				start_index_for_captures = 3
 			}
 
-			numStr := strings.TrimSpace(
-				m.Captures[start_index_for_captures+0])
+			numStr := strings.ToLower(strings.TrimSpace(
+				m.Captures[start_index_for_captures+0]))
 
 			var num int
 			var err error
@@ -52,8 +52,8 @@ func PastTime(s rules.Strategy) rules.Rule {
 				}
 			}
 
-			exponent := strings.TrimSpace(
-				m.Captures[start_index_for_captures+1])
+			exponent := strings.ToLower(strings.TrimSpace(
+				m.Captures[start_index_for_captures+1]))
 
 			if !strings.Contains(numStr, "mei") {
 				switch {
