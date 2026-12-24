@@ -25,7 +25,7 @@ func Deadline(s rules.Strategy) rules.Rule {
 				return false, nil
 			}
 
-			numStr := strings.TrimSpace(m.Captures[1])
+			numStr := strings.ToLower(strings.TrimSpace(m.Captures[1]))
 
 			var num int
 			var err error
@@ -45,7 +45,7 @@ func Deadline(s rules.Strategy) rules.Rule {
 				}
 			}
 
-			exponent := strings.TrimSpace(m.Captures[2])
+			exponent := strings.ToLower(strings.TrimSpace(m.Captures[2]))
 
 			if !strings.Contains(numStr, "пол") {
 				switch {

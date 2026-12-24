@@ -25,6 +25,7 @@ func TestDeadline(t *testing.T) {
 		{"binnen een paar maanden", 0, "binnen een paar maanden", 91 * 24 * time.Hour},
 		{"binnen een jaar", 0, "binnen een jaar", 366 * 24 * time.Hour},
 		{"in een week", 0, "in een week", 7 * 24 * time.Hour},
+		{"IN TWEE WEKEN", 0, "IN TWEE WEKEN", 14 * 24 * time.Hour},
 	}
 
 	w := when.New(nil)
