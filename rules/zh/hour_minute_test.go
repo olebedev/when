@@ -25,6 +25,9 @@ func TestHourMinute(t *testing.T) {
 		{"早上八点半", 0, "早上八点半", 8*time.Hour + 30*time.Minute},
 		{"今晚八点", 0, "今晚八点", 20 * time.Hour},
 		{"今晚八点半", 0, "今晚八点半", 20*time.Hour + 30*time.Minute},
+		{"0:00", 0, "0:00", 0},
+		{"地点在上海，下午三点半集合", len("地点在上海，"), "下午三点半", 15*time.Hour + 30*time.Minute},
+		{"通知：8:30开会", len("通知："), "8:30", 8*time.Hour + 30*time.Minute},
 	}
 
 	w := when.New(nil)
@@ -32,4 +35,14 @@ func TestHourMinute(t *testing.T) {
 	w.Add(zh.HourMinute(rules.Override))
 
 	ApplyFixtures(t, "zh.HourMinute", w, fixt)
+}
+
+func TestHourMinuteRequiresHour(t *testing.T) {
+	w := when.New(nil)
+	w.Add(zh.HourMinute(rules.Override))
+	ApplyFixturesNil(t, "zh.HourMinute", w, []Fixture{
+		{Text: "请确认集合地点"},
+		{Text: "提示：请稍候"},
+		{Text: "甲 - 乙"},
+	})
 }

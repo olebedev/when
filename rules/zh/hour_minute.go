@@ -24,8 +24,7 @@ func HourMinute(s rules.Strategy) rules.Rule {
 	return &rules.F{
 		RegExp: regexp.MustCompile("(?i)" +
 			"(?:(凌\\s*晨|早\\s*晨|早\\s*上|上\\s*午|下\\s*午|晚\\s*上|今晚)?\\s*)" +
-			"((?:[0-1]{0,1}[0-9])|(?:2[0-3]))?" + "(?:\\s*)" +
-			"(" + INTEGER_WORDS_PATTERN[3:] + "?" +
+			"(?:([01]?[0-9]|2[0-3])|(" + INTEGER_WORDS_PATTERN + "))\\s*" +
 			"(\\:|：|\\-|点)" +
 			"((?:[0-5][0-9]))?" +
 			"(" + INTEGER_WORDS_PATTERN + "+)?" +
