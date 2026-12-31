@@ -7,6 +7,7 @@ import (
 	"github.com/olebedev/when"
 	"github.com/olebedev/when/rules"
 	"github.com/olebedev/when/rules/zh"
+	"github.com/stretchr/testify/require"
 )
 
 func TestWeekday(t *testing.T) {
@@ -33,4 +34,31 @@ func TestWeekday(t *testing.T) {
 	w.Add(zh.Weekday(rules.Override))
 
 	ApplyFixtures(t, "zh.Weekday", w, fixt)
+}
+
+func TestWeekdayFromSunday(t *testing.T) {
+	w := when.New(nil)
+	w.Add(zh.All...)
+	ref := time.Date(2023, time.December, 31, 9, 30, 0, 0, time.UTC)
+
+	for _, tc := range []struct {
+		text string
+		days int
+	}{
+		{"上周日", -7},
+		{"本周一", -6},
+		{"星期日", 0},
+		{"这周天", 0},
+		{"下周一", 1},
+		{"下下礼拜一", 8},
+	} {
+		t.Run(tc.text, func(t *testing.T) {
+			got, err := w.Parse(tc.text, ref)
+			require.NoError(t, err)
+			require.NotNil(t, got)
+			want := ref.AddDate(0, 0, tc.days)
+			require.Equal(t, want, got.Time)
+			require.Equal(t, want.Sub(ref), got.Duration)
+		})
+	}
 }
