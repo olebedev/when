@@ -28,9 +28,6 @@ func Weekday(s rules.Strategy) rules.Rule {
 
 			day := strings.ToLower(strings.TrimSpace(m.Captures[2]))
 			norm := strings.ToLower(strings.TrimSpace(m.Captures[0]))
-			if norm == "" {
-				norm = "本"
-			}
 			dayInt, ok := WEEKDAY_OFFSET[day]
 			if !ok {
 				return false, nil
@@ -40,37 +37,23 @@ func Weekday(s rules.Strategy) rules.Rule {
 				return false, nil
 			}
 
-			// Switch:
+			// WEEKDAY_OFFSET numbers the week from Monday (1) to Sunday (7).
+			refDay := int(ref.Weekday())
+			if refDay == int(time.Sunday) {
+				refDay = 7
+			}
+
+			days := dayInt - refDay
 			switch {
 			case strings.Contains(norm, "上"):
-				diff := int(ref.Weekday()) - dayInt
-				c.Duration = -time.Duration(7+diff) * 24 * time.Hour
+				days -= 7
 			case strings.Contains(norm, "下下"):
-				diff := dayInt - int(ref.Weekday())
-				c.Duration = time.Duration(7+7+diff) * 24 * time.Hour
+				days += 14
 			case strings.Contains(norm, "下"):
-				diff := dayInt - int(ref.Weekday())
-				c.Duration = time.Duration(7+diff) * 24 * time.Hour
-			case strings.Contains(norm, "本") || strings.Contains(norm, "这"):
-				if int(ref.Weekday()) < dayInt {
-					diff := dayInt - int(ref.Weekday())
-					if diff > 0 {
-						c.Duration = time.Duration(diff*24) * time.Hour
-					} else if diff < 0 {
-						c.Duration = time.Duration(7+diff) * 24 * time.Hour
-					} else {
-						c.Duration = 7 * 24 * time.Hour
-					}
-				} else if int(ref.Weekday()) > dayInt {
-					diff := int(ref.Weekday()) - dayInt
-					if diff > 0 {
-						c.Duration = -time.Duration(diff*24) * time.Hour
-					} else if diff < 0 {
-						c.Duration = -time.Duration(7+diff) * 24 * time.Hour
-					} else {
-						c.Duration = -(7 * 24 * time.Hour)
-					}
-				}
+				days += 7
+			}
+			if days != 0 {
+				c.Duration = time.Duration(days) * 24 * time.Hour
 			}
 
 			return true, nil
